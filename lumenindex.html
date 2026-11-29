@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Bucket List &amp; Global Dream Destination Milestone Tracking System</title>
+
+  <style>
+   /* ---------- Universal selector ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Page ---------- */
+body {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: aliceblue;
+  color: black;
+}
+
+/* ---------- Header ---------- */
+header {
+  background-color: royalblue;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+header h1 {
+  font-size: 2rem;
+  text-shadow: 2px 2px 5px navy;
+}
+
+header p {
+  margin-top: 10px;
+  color: lightblue;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  background-color: navy;
+  text-align: center;
+  padding: 12px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: yellow;
+}
+
+/* ---------- Main area and sections ---------- */
+main {
+  padding: 20px;
+}
+
+section {
+  display: grid;
+  grid-template-columns: 33% 33% 33%;
+  margin-bottom: 30px;
+}
+
+#add, #savings, #destinations {
+  display: block;
+}
+
+h2 {
+  color: navy;
+  margin-bottom: 15px;
+  border-left: 6px solid orange;
+  padding-left: 10px;
+}
+
+/* ---------- Form ---------- */
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 2px 2px 8px gray;
+}
+
+fieldset {
+  border: 2px solid lightblue;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+legend {
+  font-weight: bold;
+  color: royalblue;
+  padding: 0 8px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.field input:focus {
+  background-color: lightyellow;
+}
+
+.submit {
+  background-color: orange;
+  color: black;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.submit:hover {
+  background-color: darkorange;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* ---------- Savings summary ---------- */
+.summary {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 2px 2px 8px gray;
+}
+
+.summary p {
+  margin-bottom: 8px;
+}
+
+.summary progress {
+  width: 100%;
+  height: 25px;
+}
+
+/* ---------- Filter buttons ---------- */
+input[type="radio"], input[type="checkbox"] {
+  display: none;
+}
+
+.filters {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.filters label {
+  background-color: white;
+  color: royalblue;
+  border: 2px solid royalblue;
+  padding: 8px 20px;
+  margin-right: 10px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.filters label:hover {
+  background-color: lightblue;
+}
+
+/* ---------- Destination cards ---------- */
+.card {
+  display: block;
+  position: relative;
+  background-color: white;
+  margin: 10px;
+  border-radius: 14px;
+  box-shadow: 2px 2px 8px gray;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  display: block;
+  border-radius: 14px 14px 0 0;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card h3 {
+  margin-top: 8px;
+  color: navy;
+  font-size: 1.3rem;
+}
+
+.country {
+  color: gray;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.card ul {
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
+
+.tag {
+  background-color: lightblue;
+  color: royalblue;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.savings-label {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.card progress {
+  width: 100%;
+  height: 18px;
+  margin-bottom: 15px;
+}
+
+/* ---------- Visited button ---------- */
+.visit-btn {
+  display: block;
+  text-align: center;
+  background-color: lightgray;
+  color: black;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.visit-btn:hover {
+  background-color: gray;
+  color: white;
+  transform: scale(1.05);
+}
+
+.visit-btn::before {
+  content: "Mark as ";
+}
+
+
+.stamp {
+  display: none;
+  position: absolute;
+  top: 25px;
+  right: 15px;
+  z-index: 1;
+  color: red;
+  background-color: white;
+  border: 4px double red;
+  padding: 8px 14px;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 10px;
+  transform: rotate(-14deg);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: navy;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ---------- Responsive  ---------- */
+@media (max-width: 900px) {
+  section {
+    grid-template-columns: 50% 50%;
+  }
+}
+
+@media (max-width: 600px) {
+  section {
+    grid-template-columns: 100%;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  nav a {
+    display: block;
+    margin: 8px 0;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters label {
+    margin-bottom: 8px;
+  }
+}
+.visited-check:checked ~ .stamp {
+  display: block;
+}
+
+.visited-check:checked ~ .card-body .visit-btn {
+  background-color: green;
+  color: white;
+}
+  </style>
+</head>
+
+<body>
+
+    <header>
+        <h1> Travel bucket list and Global dream destination Milestone tracker</h1>
+        <p>Plan it . Save for it . Stamp your passport.<p>
+    </header>
+
+    <nav>
+        <a href="#add">Add Destination</a>
+        <a href="#savings">Savings progress</a>
+        <a href="#destinations">My Dream Destinations</a>
+    </nav>
+    <!--create a form for taking user's dream destination's information -->
+    <main>
+        <section id="add">
+            <h2> Create a Dream Destination Card</h2>
+            <form >
+                <fieldset>
+                    <legend> New Destination </legend>
+                    <div class="field">
+                       <label for="dnam e">Name of the destination</label>
+                        <input type ="text" id="dname" name="dname" placeholder="eg.seoul" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="country">Country</label>
+                        <input type ="text" id="country" name="country" placeholder="eg.South Korea" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="year">Target travel year</label>
+                        <input type="number" id="year" name="year" min="2026" max="2070" placeholder="2027" required>
+                    </div>
+<!--add the rupeee symbol-->
+                    <div class="field">
+                        <label for="budget">Estimated Travel Budget</label>
+                        <input type ="text" id="budget" name="budget" placeholder="150000" min="10000" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="photo">Add the photo URL</label>
+                        <input type="url" id="photo" name="photo" placeholder="https://example.com/photo.jpg">
+                    </div>
+                    
+                    <button type="submit" class="submit">Add destination to bucket list</button>
+                </fieldset>
+            </form>
+        </section>
+
+        <!--code for savings progress bar -->
+        <section id="savings">
+            <h2>Travel Savings Progress Bar</h2>
+            <div class="summary">
+                <p><strong>Total Saved:</strong>2,10,000 of ₹5,70,000 target (in rupees)</p>
+                <progress value="210000" min="0" max="570000">37%</progress>
+                <p><small>Your Onestop Location For All Your Combined Savings Towards All Your Dream Destinations.</small></p>
+            </div>
+        </section>
+        <!--add destination card with radio button for all the continents later-->
+        <section id="destinations">
+            <h2>My Dream Destinations across continents</h2>
+
+            <input type="radio" name="continent-filter" id="f-all" class="filter-radio" checked>
+            <input type="radio" name="continent-filter" id="f-asia" class="filter-radio">
+            <input type="radio" name="continent-filter" id="f-europe" class="filter-radio">
+            <input type="radio" name="continent-filter" id="f-americas" class="filter-radio">
+            <input type="radio" name="continent-filter" id="f-africa" class="filter-radio">
+            <input type="radio" name="continent-filter" id="f-oceania" class="filter-radio">
+
+        <!-- Filter radio buttons must add id and class if needed during adding css -->
+            <div class="filters">
+                <label for="f-all">All</label>
+                <label for="f-asia">Asia</label>
+                <label for="f-europe">Europe</label>
+                <label for="f-americas">Americas</label>
+                <label for="f-africa">Africa</label>
+                <label for="f-oceania">Oceania</label>
+            </div>
+        </section>
+        <section>
+        <!--Card1 Asia -->
+            <section class="card asia">
+                <input type="checkbox" id="v1" class="visited-check">
+                <img src="https://imgs.search.brave.com/Fc6dSCLwbMmwbf3FJk4ndM6Wb18j5HK1wsmRUd42tPY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wbHVz/LnVuc3BsYXNoLmNv/bS9wcmVtaXVtX3Bo/b3RvLTE2NjE4ODU0/OTMwNzQtZTE4OTY0/NDk3Mjc4P2ZtPWpw/ZyZxPTYwJnc9MzAw/MCZhdXRvPWZvcm1h/dCZmaXQ9Y3JvcCZp/eGxpYj1yYi00LjEu/MCZpeGlkPU5Id3hN/akEzZkRBPQ" alt="Seoul South Korea ">
+                <div class="stamp"> Visited<br>South Korea
+                </div>
+                <div class="card-body">
+                    <span class="tag">Asia</span>
+                    <h3>Seoul</h3>
+                    <p class="country">South Korea</p>
+                    <ul>
+                        <li>Target Year: 2028</li>
+                        <li>Budget: ₹2,00,000</li>
+                    </ul>
+                    <p class="savings-label">Saved: ₹90,000 / ₹2,00,000</p>
+                    <progress value="90000" max="200000"></progress>
+                    <label for="v1" class="visit-btn">Visited</label>
+                </div>
+            </section>
+
+            <!--card Europe-->
+            <section class="card europe">
+                <input type="checkbox" id="v2" class="visited-check">
+                <img src="https://imgs.search.brave.com/mRRvT0VJyw1ud_gEfhzEvi_7IB2NX8t1S86lgKCPAws/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMjEx/OTc5OTk3Mi9waG90/by9zcHJpbmctZXZl/bmluZy12aWV3LW9m/LXRoZS1laWZmZWwt/dG93ZXItaW4tcGFy/aXMuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPWVUb1l2N3hi/Uk5WcUxoeUtmSG9G/Mm9RTGIyWUZkLVJE/eG9PZ3Q2em9UWm89" alt="Paris France">
+                <div class="stamp"> Visited<br>France
+                </div>
+                <div class="card-body">
+                    <span class="tag">EUROPE</span>
+                    <h3>PARIS</h3>
+                    <p class="country">FRANCE</p>
+                    <ul>
+                        <li>Target Year: 2028</li>
+                        <li>Budget: ₹2,00,000</li>
+                    </ul>
+                    <p class="savings-label">Saved: ₹90,000 / ₹2,00,000</p>
+                    <progress value="90000" max="200000"></progress>
+                    <label for="v2" class="visit-btn">Visited</label>
+                </div>
+            </section>
+            <!--CARD aMERICAS-->
+            <section class="card AMERICAS">
+                <input type="checkbox" id="v3" class="visited-check">
+                <img src="https://imgs.search.brave.com/Y3M1RMSYiV5yNzeXCSyVw6qoGa2sV8qQJ-8_DCzhkFk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzAyLzcwLzQwLzA5/LzM2MF9GXzI3MDQw/MDkwMV9JclRMMDM5/Q3RCQTIyaUtXY0ZY/VnFqSHJmaWN4YU5M/aS5qcGc" alt="LAS VEGAS UNITED STATES OF AMERICA">
+                <div class="stamp"> Visited<br>UNITED STATES OF AMERICA
+                </div>
+                <div class="card-body">
+                    <span class="tag">AMERICAS</span>
+                    <h3>LAS VEGAS</h3>
+                    <p class="country">UNITED STATES OF AMERICA</p>
+                    <ul>
+                        <li>Target Year: 2028</li>
+                        <li>Budget: ₹2,00,000</li>
+                    </ul>
+                    <p class="savings-label">Saved: ₹90,000 / ₹2,00,000</p>
+                    <progress value="90000" max="200000"></progress>
+                    <label for="v3" class="visit-btn">Visited</label>
+                </div>
+            </section>
+            <!--CARD AFRICA-->
+            <section class="card AFRICA">
+                <input type="checkbox" id="v4" class="visited-check">
+                <img src="https://imgs.search.brave.com/c0NzHj2xGgQ5QeS9OhbizZRXoEqV4zrvoP8PUuE8CUM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTE0/MTAyMDEzOC9waG90/by9naXphLXB5cmFt/aWRzLWFuZC1zcGhp/bngtaW4tY2Fpcm8t/ZWd5cHQuanBnP3M9/NjEyeDYxMiZ3PTAm/az0yMCZjPWp6UzlI/dDkzRTZtbGIycEpL/LUhQY3VrWG1BTk1T/bXJXMkhmcV9CZExI/THc9" alt="Pyramids of Giza EGYPT">
+                <div class="stamp"> Visited<br>EGYPT
+                </div>
+                <div class="card-body">
+                    <span class="tag">AFRICA</span>
+                    <h3>PYRAMIDS OF GUZA , CAIRO </h3>
+                    <p class="country">EGYPT</p>
+                    <ul>
+                        <li>Target Year: 2028</li>
+                        <li>Budget: ₹2,00,000</li>
+                    </ul>
+                    <p class="savings-label">Saved: ₹90,000 / ₹2,00,000</p>
+                    <progress value="90000" max="200000"></progress>
+                    <label for="v4" class="visit-btn">Visited</label>
+                </div>
+            </section>
+
+            <!--CARD AUSTRALIA -->
+            <section class="card AUSTRALIA">
+                <input type="checkbox" id="v5" class="visited-check">
+                <img src="https://imgs.search.brave.com/pw5ddXE0R9apXFBjiLccqtak0BR__KDIoTpNZ_F_5R0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTE2/MTU4NTc0NC9waG90/by9za3lzY3JhcGVy/cy1vZi1tZWxib3Vy/bmUtY2VudHJhbC1i/dXNpbmVzcy1kaXN0/cmljdC13aXRoLXBy/aW5jZS1icmlkZ2Ut/YW5kLXlhcnJhLXJp/dmVyLWF0LmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz1YOUZE/V3VuNm1wT2ZtRDZz/bVhMdlhoMU8xOWY1/Qy04ZGJTTmNmc0Zh/ZWZZPQ" alt="MELBOURNE,VICTORIA">
+                <div class="stamp"> Visited<br>VICTORIA
+                </div>
+                <div class="card-body">
+                    <span class="tag">AUSTRALIA</span>
+                    <h3>MELBOURNE </h3>
+                    <p class="country">VICTORIA</p>
+                    <ul>
+                        <li>Target Year: 2028</li>
+                        <li>Budget: ₹2,00,000</li>
+                    </ul>
+                    <p class="savings-label">Saved: ₹90,000 / ₹2,00,000</p>
+                    <progress value="90000" max="200000"></progress>
+                    <label for="v5" class="visit-btn">Visited</label>
+                </div>
+            </section>
+        </section>
+    </main>
+    <hr>
+    <footer>2026 Travel Bucket list tracker <br>
+    ~yours truly TEAM LUMEN~</footer>
+</body>
+</html>
